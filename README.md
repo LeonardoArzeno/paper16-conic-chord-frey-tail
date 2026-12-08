@@ -2,6 +2,8 @@
 
 Leonardo Arzeno, v1.0, 8 December 2026.
 
+Zenodo: [10.5281/zenodo.24977045](https://doi.org/10.5281/zenodo.24977045) (open access, CC BY 4.0). Continues Paper 15 v2, [10.5281/zenodo.24960068](https://doi.org/10.5281/zenodo.24960068).
+
 ## Contents
 
 | Path | What it is |
