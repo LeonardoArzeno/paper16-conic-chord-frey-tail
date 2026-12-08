@@ -51,3 +51,11 @@ This writes `resultados_paper16.json` and the three figures next to the script.
 | `confere_bertrand_mc.py` | Monte Carlo for Bertrand's crossing probabilities | M1 1/3, M2 1/2, M3 0.37500 ± 0.00005 |
 
 Running `scripts/certifica_paper16.py` again reproduces `resultados_paper16.json` with no differences.
+
+## Zenodo records and commits
+
+Each Zenodo record below corresponds to the source state of the commit next to it.
+
+| Zenodo record | Commit |
+|---|---|
+| [10.5281/zenodo.24977045](https://doi.org/10.5281/zenodo.24977045) (Paper 16 v1.0.0) | [`7f3e110f64f02f3a6b301650af720f1b36fd85e7`](https://github.com/LeonardoArzeno/paper16-conic-chord-frey-tail/tree/7f3e110f64f02f3a6b301650af720f1b36fd85e7) (tag `v1.0.0`) |
