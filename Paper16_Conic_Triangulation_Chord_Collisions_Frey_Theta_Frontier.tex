@@ -1,0 +1,457 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=2.2cm]{geometry}
+
+\graphicspath{{figures/}{../graficos_dos_papers/P16_conica_frey/}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}}
+
+\title{\textbf{Conic Triangulation, Coupled Chord Collisions, Bertrand--Klein Measures, and Factor-Free Frey Modular Averages on the $(z^{2/3}, z]$ Twin-Prime Tail}}
+
+\author{Leonardo Arzeno\thanks{ORCID: \texttt{0009-0006-0536-4673}. All 43 main theorems are formally verified in Lean~4.32.0 + Mathlib~v4.32.0 with zero \texttt{sorry}, zero warnings, and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}): \texttt{GeometriaConicaParabola.lean} (667 lines, 26 theorems) and \texttt{InvarianteFreySemFatoracao.lean} (347 lines, 17 theorems), totaling 1{,}014 lines. All numerical tables and figures are reproduced by \texttt{certifica\_paper16.py}.}}
+
+\date{December 8, 2026 (v1.0)}
+
+\begin{document}
+\maketitle
+\emergencystretch=6em
+
+\begin{abstract}
+In~\cite{ArzenoP15v2}, the unconditional $x = 0$ Twin-Prime frontier on the primorial wheel was reduced to the tail interval $q \in (z^{2/3}, z]$ acting on the $z^{2/3}$-rough survivors $S(z^{2/3}) \subset (z, z^2]$, where every survivor splits into one of four parity cells $(\mathrm{PP}, \mathrm{PE}, \mathrm{EP}, \mathrm{EE})$. In this paper we attack the $(z^{2/3}, z]$ frontier from two complementary non-sieve angles---exterior projective conic geometry and factor-free modular root-number averages---and formally verify all structural theorems in Lean~4.32.0 (2~modules, 1{,}014~lines, 43~theorems, zero \texttt{sorry}, zero warnings).
+\begin{enumerate}
+  \item \emph{Sideways parabola $x = y^2$, exterior pole--polar triangulation, and left-zone immunity.} Reformulating Matiyasevich--Stechkin's chord sieve without inclusion--exclusion, we triangulate every composite kill $qr = n \pm 1$ from outside the parabola via exterior tangent poles $P(q,r) = (qr, \frac{q+r}{2})$ and $Q(q,r) = (-qr, \frac{r-q}{2})$ (\texttt{polar\_poloAtras\_eq\_corda}, \texttt{identidade\_hiperbolica\_polos}), prove exact mod-$3$ pole separation ($3 \mid m,\, 3 \nmid \delta$ on $n - 1$ vs.\ $3 \mid \delta,\, 3 \nmid m$ on $n + 1$), and verify left-zone immunity (\texttt{zona\_blindada\_esquerda\_parabola}): $100\%$ of $S(z^{2/3}) \cap (z, z^{4/3})$ are twin primes ($170/170$ at $z = 1000$).
+  \item \emph{Beltrami--Klein completion beyond infinity, coupled chord collisions, and mandatory internal crossings.} Under the projective map $\Phi(x,y) = (\frac{x-1}{x+1}, \frac{2y}{x+1})$, $x = y^2$ becomes the unit circle, every pole $\Phi(Q)$ lies strictly beyond $\Phi(\infty) = (+1, 0)$ with exact inversion $X_Q X_K = 1$, and the Beltrami--Klein metric equals $d_{\mathrm{BK}}(x) = \frac{1}{2}\ln x$. Formalizing the coupled collision budget (\texttt{decomposicao\_colisoes\_acopladas}, \texttt{gemeos\_reducao\_colisao\_cruzada}) cancels single-side stacks $\Delta_\pm$ completely into single-side prime counts, rewriting twin primes through cross-collisions $\Delta_\times$ via $\#\mathrm{PP}(I) + |I| = P_-(I) + P_+(I) + \Delta_\times(I)$ (the two-set inclusion--exclusion identity in chord language). We prove (\texttt{colisao\_cruzada\_intersecao\_faixa}) that $100\%$ of cross-collision chord pairs are non-parallel, strictly interleave on $S^1$, and cross inside the Beltrami--Klein disk within the strip $|y^*| \le 1$ (verified on all $11{,}345$ pairs for $6 \mid n \le 50{,}000$, $\max |y^*| = 0.200000$), while showing why classical Szemer\'edi--Trotter points in the opposite direction.
+  \item \emph{Bertrand--Klein chord measures and Selberg's extremal point.} Computing all three classical Bertrand measures alongside the $\mathrm{PSL}_2(\R)$-invariant hyperbolic Crofton measure reveals an exact algebraic cancellation (\texttt{crofton\_hiperbolico\_cancelamento}): $d\mu_{\mathrm{hyp}} = dq\,dr/(q+r)^2 = (dn/2n)\cdot dt/(t+1)^2$. Viewing Selberg's parity barrier as an arithmetic Bertrand paradox, we prove (\texttt{identidade\_extremal\_selberg}--\texttt{ponto\_extremal\_zero\_twins}) that the extremal Zero-Twins quadruple $(0, 2\ln 2, 2\ln 2, (1-\ln 2)^2)$ matches both the Hardy--Littlewood-predicted total $|S(z^{2/3})| = (1+\ln 2)^2$ and the full Elliott--Halberstam marginal bounds $P_\pm = 2\ln 2$, pinning the exact cross-collision threshold at $\Delta_\times > (1-\ln 2)^2 \approx 0.0942$ (over $5\times$ below the true $(\ln 2)^2$) and the M\"obius-sum floor at $M > (1-\ln 2)^2 - 4\ln 2 \approx -2.6784$ via $4\,\mathrm{PP} = 2(P_1 + P_2) - N + M$.
+  \item \emph{Factor-free Frey modular averages and the degree-$2$ off-diagonal wall.} Using the Frey curve $E^{(n-1)}: y^2 = x(x-(n-1))(x+2)$ of closed conductor $N_n = 32(n^2-1)$, we formalize, taking the Atkin--Lehner functional equation as an explicit hypothesis, central vanishing at $t = 1$ (\texttt{atkin\_lehner\_anula\_t1}), the non-negative division-free invariant $U(n) = \frac{8\pi^2}{N_n}\theta_n(1)^2 \ge 0$, its exact sign lock (\texttt{sinal\_travado\_U\_eq\_mobius}), and pure mod-$p$ periodicity of $a_p(E^{(m)})$ (\texttt{tracoFreyMod\_periodico}); the conductor and root-number formulas are cited and checked with PARI/GP on all $554$ curves with $6 \mid n \le 4000$, $n \pm 1$ squarefree. Using FFT cyclic convolution, without factoring $n \pm 1$ (but with all coefficients $a_k$, $k \lesssim 13\,W$, i.e.\ more prime data than trial division to $\sqrt{n+1}$ uses), we numerically recover $426/426$ root numbers across $z \in \{25, 36, 46, 64\}$ ($W \le 4096 < 17^3$), with $\max U|_{w=-1} \le 1.24 \times 10^{-12}$ and $\mathcal{Q}_{\mathrm{Real}} > 0 > \mathcal{Q}_{\mathrm{Zero}}$ at every scale, where $\mathcal{Q}_{\mathrm{Zero}}$ is the same average with the $\mathrm{PP}$ curves removed. Interchanging the sums (\texttt{inversao\_soma\_quadratica\_exata}) shows that about $1\%$ of the Real--Zero separation lives on the diagonal or at cutoffs heuristically matched to Bombieri--Vinogradov ($K \le W^{1/4}$) and Elliott--Halberstam ($K \le W^{1/2}$); the rest appears in the off-diagonal band $K \in [0.2\sqrt{N}, \sqrt{N}]$, the effective length of $\theta_n(1)$, where $q = 8\,\mathrm{lcm}(k_1, k_2) \sim 32 W^2$, which we relate to the Poisson self-duality barrier of a degree-$2$ discriminant (\texttt{barreira\_modulo\_offdiagonal}, \texttt{autodualidade\_poisson\_grau2}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Keywords:} Twin Prime Conjecture, Matiyasevich--Stechkin parabola, Beltrami--Klein disk, Bertrand's paradox, hyperbolic Crofton measure, Selberg parity barrier, Frey elliptic curves, Atkin--Lehner root number, Lean~4 formalization.
+
+\noindent\textbf{MSC 2020:} 11N05, 11N36, 11G05, 53C65, 68V20.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+In our companion work~\cite{ArzenoP15v2}, we proved Open Lemma~A unconditionally in Lean~4, formalized partial Lemma~B up to roughness exponent $\theta < 1/2$ (including the rough $P_4$ corollary), and isolated the remaining $x = 0$ Twin-Prime frontier inside the quadratic window $(z, z^2]$: after sieving by primes $p \le z^{2/3}$, every surviving integer $n \in S(z^{2/3}) := \{n \in (z, z^2] : 6 \mid n,\, \gcd(n^2 - 1, P(z^{2/3})) = 1\}$ (outside the negligible $O(z/\log z)$ prime squares) has $\Omega(n - 1), \Omega(n + 1) \in \{1, 2\}$, partitioning $S(z^{2/3})$ into four cells $\mathrm{PP}, \mathrm{PE}, \mathrm{EP}, \mathrm{EE}$ whose Hardy--Littlewood-predicted asymptotic shares are $(1, \ln 2, \ln 2, (\ln 2)^2)$ in units of $2 C_2 z^2 / (\log z^2)^2$. These shares, and the total $(1 + \ln 2)^2$, are heuristic predictions, not theorems; below they enter only as explicit hypotheses.
+
+Standard inclusion--exclusion sieves stall on the tail $(z^{2/3}, z]$ because of Selberg's parity barrier~\cite{Selberg1949}: even under the full Elliott--Halberstam conjecture, the linear-sieve lower bounds $P_\pm \ge 2\ln 2$ for the 1D prime marginals fall short of the predicted total $|S(z^{2/3})| = (1 + \ln 2)^2$ by the exact AM--GM deficit $4\ln 2 - (1 + \ln 2)^2 = -(1 - \ln 2)^2 \approx -0.0942$.
+
+This paper investigates two concrete attempts to bypass divisor inclusion--exclusion altogether on $(z^{2/3}, z]$:
+\begin{enumerate}
+  \item \textbf{Exterior conic and projective chord geometry (Sections~\ref{sec:parabola}--\ref{sec:bertrand}).} Replacing the sieve by the sideways parabola $x = y^2$ of Matiyasevich--Stechkin~\cite{MatiyasevichStechkin1999}, we triangulate composite kills from outside the parabola and beyond infinity in the Beltrami--Klein disk, decompose twin-pair chord collisions into $\Delta_- + \Delta_+ + \Delta_\times$, prove mandatory internal intersections for every cross-collision pair, and compare the arithmetic chord density against all three Bertrand~\cite{Bertrand1889} measures and the hyperbolic Crofton measure~\cite{Santalo2004}.
+  \item \textbf{Factor-free modular root-number averaging (Section~\ref{sec:frey}).} Interpreting Selberg's barrier as an arithmetic Bertrand paradox requiring a Jaynes-type symmetry invariant~\cite{Jaynes1973}, we evaluate the average of $\mu(n - 1)\mu(n + 1)$ over $S(z^{2/3})$ \emph{without factoring $n - 1$ or $n + 1$} via the Frey elliptic curve $E^{(n-1)}: y^2 = x(x - (n-1))(x + 2)$~\cite{ArzenoP9,Helfgott2004} and its Atkin--Lehner theta series $\theta_n(1)$, then invert the bilinear sum to pinpoint the exact congruence modulus $q \sim 32 W^2$ where the parity signal awakens.
+\end{enumerate}
+
+Every algebraic, geometric, and scaling theorem below is machine-verified in Lean~4.32.0 + Mathlib~v4.32.0 with zero \texttt{sorry}, zero warnings, and standard axioms only, across \texttt{GeometriaConicaParabola.lean} (667~lines, 26~theorems) and \texttt{InvarianteFreySemFatoracao.lean} (347~lines, 17~theorems). Three arithmetic inputs are not formalized and enter as cited facts or explicit hypotheses: the Hardy--Littlewood-predicted cell shares of $S(z^{2/3})$, the Elliott--Halberstam marginal bounds, and the modularity of the Frey curves (conductor, root number, Atkin--Lehner transformation).
+
+%======================================================================
+\section{Sideways Parabola \texorpdfstring{$x = y^2$}{x = y\textasciicircum 2}, Exterior Triangulation, and Left-Zone Immunity}\label{sec:parabola}
+%======================================================================
+
+In linear coordinates $(n, q)$ for the tail $(z^{2/3}, z]$, a composite kill $q \mid n \pm 1$ with smallest prime factor $q \le \sqrt{n \pm 1}$ is bounded above by the sideways parabola $n = q^2$ (equivalently $x = y^2$). Following Matiyasevich--Stechkin~\cite{MatiyasevichStechkin1999}, define the secant chord joining $(q^2, -q)$ on the lower branch to $(r^2, +r)$ on the upper branch:
+\[
+  \operatorname{cordaX}(q, r, y) \;:=\; q^2 + (r - q)(y + q).
+\]
+
+\begin{theorem}[Sieve-free chord characterization and left-zone immunity]\label{thm:parabola_base}
+In \texttt{GeometriaConicaParabola.lean}:
+\begin{enumerate}
+  \item (\texttt{\small corda\_parabola\_intersecao\_eixo}, \texttt{\small gemeos\_iff\_sem\_corda\_dupla}) For all $q, r \in \R$, $\operatorname{cordaX}(q, r, 0) = q r$. Consequently, for every $n \ge 3$, $(n - 1, n + 1)$ is a twin-prime pair if and only if no integer chord $(q, r)$ with $q, r \ge 2$ crosses $y = 0$ at $n - 1$ or $n + 1$.
+  \item (\texttt{\small zona\_blindada\_esquerda\_parabola}) For every $y \ge 1$ and $n \ge 3$, if $n + 1 < (y + 1)^2$ and $\gcd(n^2 - 1, P(y)) = 1$, then $n - 1$ and $n + 1$ are both prime. In particular, setting $y = \lfloor z^{2/3} \rfloor$, the entire left strip $n \in (z, z^{4/3})$ inside $S(z^{2/3})$ is $100\%$ immune to tail kills.
+\end{enumerate}
+\end{theorem}
+
+Figure~\ref{fig:parabola} illustrates the sideways parabola $q = \sqrt{n}$, the two-sheet fold $q \le \sqrt{n} \le r$ at $z = 1000$ ($z^{2/3} = 100$, $z^{4/3} = 10^4$), and the observed spatial survival fraction across $n = z^\alpha$: all $170/170$ ($100\%$) survivors in $(z, z^{4/3})$ are twin primes, and the fraction descends smoothly across $\alpha \in [4/3, 2]$ toward the asymptotic floor $(1 + \ln 2)^{-2} \approx 34.9\%$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_parabola_deitada_e_blindagem.png}
+  \caption{Linear-coordinate geometry of the $(z^{2/3}, z]$ tail at $z = 1000$ (\texttt{certifica\_paper16.py}): (a)~the sideways parabola $q = \sqrt{n}$ enclosing the tail death zone $z^{2/3} < q \le \sqrt{n}$ and isolating the immune left strip $(z, z^{4/3})$; (b)~zoomed two-sheet fold $(q, r)$ across $y = \sqrt{n}$; (c)~observed twin-prime share in $S(z^{2/3})$ vs.\ $\alpha = \log_z n$, holding at $170/170 = 100\%$ for $\alpha < 4/3$ and converging to $(1 + \ln 2)^{-2} = 34.9\%$ at $\alpha = 2$.}
+  \label{fig:parabola}
+\end{figure}
+
+Every interior chord $C(q, r)$ is canonically triangulated from the \emph{exterior} region $x < y^2$ by two pole--polar tangent intersections:
+\[
+  P(q, r) \;:=\; \left(qr,\; \frac{q + r}{2}\right), \qquad
+  Q(q, r) \;:=\; \left(-qr,\; \frac{r - q}{2}\right).
+\]
+Write $m := \frac{q+r}{2}$ and $\delta := \frac{r-q}{2}$.
+
+\begin{theorem}[Exterior pole--polar triangulation and exact mod-$3$ separation]\label{thm:poles}
+In \texttt{GeometriaConicaParabola.lean}:
+\begin{enumerate}
+  \item (\texttt{poloSuperior\_tangentes\_e\_exterior}, \texttt{poloAtras\_tangentes\_e\_exterior}) $P(q, r)$ is the exact intersection of the tangents to $x = y^2$ at $(q^2, q)$ and $(r^2, r)$, with exterior excess $y_P^2 - x_P = \delta^2$; $Q(q, r)$ is the exact intersection of the tangents at $(q^2, -q)$ and $(r^2, +r)$, lying strictly in $x < 0$ with exterior excess $y_Q^2 - x_Q = m^2$.
+  \item (\texttt{polar\_poloAtras\_eq\_corda}, \texttt{identidade\_hiperbolica\_polos}) The polar line $x + x_Q = 2 y_Q y$ of $Q(q, r)$ with respect to $x = y^2$ coincides identically with the chord $x = \operatorname{cordaX}(q, r, y)$, and the pole ordinates obey the exact hyperbolic identity $m^2 - \delta^2 = q r$.
+  \item (\texttt{polo\_lado\_esquerdo\_mod3}, \texttt{polo\_lado\_direito\_mod3}) For every $n \ge 1$ with $6 \mid n$ and $q \le r$:
+  \begin{align*}
+    q r = n - 1 &\;\Longrightarrow\; m, \delta \in \N,\quad 3 \mid m,\quad 3 \nmid \delta,\\
+    q r = n + 1 &\;\Longrightarrow\; m, \delta \in \N,\quad 3 \nmid m,\quad 3 \mid \delta.
+  \end{align*}
+  Thus composite kills on $n - 1$ and $n + 1$ originate from two completely disjoint mod-$3$ exterior pole sublattices.
+\end{enumerate}
+\end{theorem}
+
+%======================================================================
+\section{Beltrami--Klein Completion, Coupled Collisions, and Mandatory Crossings}\label{sec:klein}
+%======================================================================
+
+Projectively compactifying the parabola $x = y^2$ via
+\[
+  \Phi(x, y) \;:=\; \left(\frac{x - 1}{x + 1},\; \frac{2y}{x + 1}\right)
+\]
+maps $x = y^2$ onto the unit circle $X^2 + Y^2 = 1$, sends the parabola's point at infinity $[1 : 0 : 0]$ to the finite point $\Phi(\infty) = (+1, 0)$, sends the interior death zone $x > y^2$ ($x > -1$) onto the Beltrami--Klein disk $X^2 + Y^2 < 1$, and maps every negative-abscissa exterior pole $Q(q, r)$ ($qr > 1$) strictly \emph{beyond} $(+1, 0)$.
+
+\begin{theorem}[Beltrami--Klein projection and logarithmic metric]\label{thm:klein}
+In \texttt{GeometriaConicaParabola.lean}:
+\begin{enumerate}
+  \item (\texttt{\small phiCirculo\_forma\_quadratica}, \texttt{\small phiCirculo\_parabola\_no\_circulo}, \texttt{\small phiCirculo\_interior\_zona\_morte}) For all $x \neq -1$, $X^2 + Y^2 - 1 = 4(y^2 - x)/(x + 1)^2$.
+  \item (\texttt{\small phiCirculo\_poloAtras\_alem\_infinito}) For all $qr > 1$, $\Phi(Q(q, r))$ has abscissa $X_Q = \frac{qr + 1}{qr - 1} > 1$, satisfies exact circular inversion $X_Q \cdot X_K = 1$ with the kill point $K = \Phi(qr, 0)$, and has radial excess $\|\Phi(Q)\|^2 - 1 = \bigl(\frac{q+r}{qr - 1}\bigr)^2$.
+  \item (\texttt{\small metrica\_klein\_eq\_meio\_log}, \texttt{\small metrica\_klein\_mul}) The Cayley--Klein hyperbolic distance from $\Phi(1, 0) = (0, 0)$ to $\Phi(x, 0)$ satisfies $d_{\mathrm{BK}}(x) := \frac{1}{2}\ln\frac{1 + X(x)}{1 - X(x)} = \frac{1}{2}\ln x$, converting multiplication $d_{\mathrm{BK}}(qr) = d_{\mathrm{BK}}(q) + d_{\mathrm{BK}}(r)$ into exact hyperbolic addition.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact Coupled Twin-Pair Chord Collision Decomposition}
+
+For $k \ge 2$, let $h(k) := \#\{(q, r) \in \N^2 : 2 \le q \le r,\, qr = k\}$ (\texttt{\small hCorda}, verified in \texttt{\small hCorda\_eq\_zero\_iff\_prime} to satisfy $h(k) = 0 \iff k$ is prime). On any finite index set $I \subset \{n \ge 3 : 6 \mid n\}$, set $H(n) := h(n - 1) + h(n + 1)$, define the single-side collision excesses $\Delta_\pm(I) := \sum_{n \in I}(h(n \pm 1) - 1)_+$, and define the \emph{cross-collision} count
+\[
+  \Delta_\times(I) \;:=\; \#\{n \in I : h(n - 1) \ge 1 \;\wedge\; h(n + 1) \ge 1\}.
+\]
+
+\begin{theorem}[Coupled collision decomposition and single-side cancellation]\label{thm:collisions}
+In \texttt{GeometriaConicaParabola.lean} (\texttt{\small decomposicao\_colisoes\_acopladas}, \texttt{\small reducao\_colisao\_cruzada}, \texttt{\small gemeos\_reducao\_colisao\_cruzada}): for any finite set $I \subset \N_{\ge 3}$,
+\begin{equation}\label{eq:coupled_decomp}
+  \#\mathrm{PP}(I) + \sum_{n \in I} H(n) \;=\; |I| + \Delta_-(I) + \Delta_+(I) + \Delta_\times(I),
+\end{equation}
+and subtracting the single-side identities $P_\pm(I) + \sum_{n \in I} h(n \pm 1) = |I| + \Delta_\pm(I)$ cancels $\Delta_-$ and $\Delta_+$ identically, leaving
+\begin{equation}\label{eq:cross_red}
+  \#\mathrm{PP}(I) + |I| \;=\; P_-(I) + P_+(I) + \Delta_\times(I).
+\end{equation}
+\end{theorem}
+
+Identity~\eqref{eq:cross_red} is the two-set inclusion--exclusion identity $|A \cap B| = |A| + |B| - |I| + |A^c \cap B^c|$ for $A = \{n \in I : n - 1 \text{ prime}\}$ and $B = \{n \in I : n + 1 \text{ prime}\}$, written in chord language; its content is the bookkeeping, not a new bound. On $I = S(z^{2/3})$ one has $\Delta_\times(I) = \mathrm{EE}$.
+
+Table~\ref{tab:collisions} records exact counts on $I(z) = \{n \in (z, z^2) : 6 \mid n\}$ for $z \in \{100, 300, 1000\}$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact coupled chord-collision decomposition on $I(z) = \{n \in (z, z^2) : 6 \mid n\}$ (\texttt{certifica\_paper16.py}), satisfying~\eqref{eq:coupled_decomp} and~\eqref{eq:cross_red} identically.}
+  \label{tab:collisions}
+  \begin{tabular}{rrrrrrrrrr}
+    \toprule
+    $z$ & $|I|$ & $\sum H$ & $\overline{H}$ & $P_-$ & $P_+$ & $\Delta_-$ & $\Delta_+$ & $\Delta_\times$ & $\#\mathrm{PP}$ \\
+    \midrule
+    $100$  & $1{,}650$   & $3{,}256$   & $1.973$ & $604$    & $600$    & $576$     & $584$     & $643$    & $197$ \\
+    $300$  & $14{,}949$  & $40{,}235$  & $2.691$ & $4{,}341$  & $4{,}310$  & $9{,}487$   & $9{,}501$   & $7{,}395$  & $1{,}097$ \\
+    $1000$ & $166{,}500$ & $580{,}792$ & $3.488$ & $39{,}179$ & $39{,}151$ & $162{,}993$ & $163{,}129$ & $96{,}304$ & $8{,}134$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[Direction of Szemer\'edi--Trotter]\label{rem:st}
+One might hope to force $\#\mathrm{PP}(I) > 0$ from~\eqref{eq:coupled_decomp} via a global incidence theorem such as Szemer\'edi--Trotter~\cite{SzemerediTrotter1983}. Two exact obstructions appear immediately: (a)~on the 1D diameter $y = 0$, each chord hits exactly one integer point, so $I(P, \mathcal{L}) = |\mathcal{L}|$ and the bound $I \ll |P|^{2/3}|\mathcal{L}|^{2/3} + |P| + |\mathcal{L}|$ is vacuous; (b)~in the 2D pole plane, Szemer\'edi--Trotter bounds rich vertical lines \emph{from above} ($\#\{k : h(k) \ge t\} \ll |\mathcal{P}|^2/t^3 + |\mathcal{P}|/t$), whereas~\eqref{eq:coupled_decomp}--\eqref{eq:cross_red} require a \emph{lower} bound (anti-dispersion) forcing large cross-collisions $\Delta_\times > |I| - P_- - P_+$.
+\end{remark}
+
+\subsection{Mandatory Internal Intersection of Cross-Collision Chords}
+
+Despite Remark~\ref{rem:st}, cross-collision chords obey an unexpectedly rigid geometric law inside the Beltrami--Klein disk.
+
+\begin{theorem}[Mandatory internal crossing in $|y^*| \le 1$]\label{thm:cross_inter}
+In \texttt{GeometriaConicaParabola.lean} (\texttt{cordaX\_sub\_sq}, \texttt{colisao\_cruzada\_nao\_paralela}, \texttt{colisao\_cruzada\_intercala}, \texttt{colisao\_cruzada\_intersecao\_faixa}): let $n \ge 1$ with $6 \mid n$, $2 \le q_1 \le r_1$ with $q_1 r_1 = n - 1$, and $2 \le q_2 \le r_2$ with $q_2 r_2 = n + 1$. Set $\delta_i = (r_i - q_i)/2$. Then:
+\begin{enumerate}
+  \item \emph{Non-parallelism (mod~$3$):} $\delta_1 \neq \delta_2$ and $|\delta_1 - \delta_2| \ge 1$.
+  \item \emph{Mandatory interleaving on $S^1$:} $(q_1 - q_2)(r_1 - r_2) < 0$.
+  \item \emph{Internal crossing in $|y^*| \le 1$:} the two chords intersect at
+  \[
+    y^* \;=\; \frac{1}{\delta_1 - \delta_2}, \qquad x^* \;=\; n + \frac{\delta_1 + \delta_2}{\delta_1 - \delta_2},
+  \]
+  satisfying $|y^*| \le 1$, $(y^*)^2 < x^*$ (via $\operatorname{cordaX}(q_1, r_1, y) - y^2 = (y + q_1)(r_1 - y) > 0$), and $\|\Phi(x^*, y^*)\|^2 < 1$ (strictly inside the Beltrami--Klein disk).
+\end{enumerate}
+\end{theorem}
+
+Testing all $6 \mid n \le 50{,}000$ in \texttt{certifica\_paper16.py} confirms $11{,}345/11{,}345$ ($100\%$) strictly interleaved, strictly internal crossings with $|y^*| \le 1$ (observed $\max |y^*| = 0.200000$, attained at $n = 120$ by $C(7, 17)$ and $C(11, 11)$; see Figure~\ref{fig:klein}(a)). Conversely, however, two distant chords with large $|\delta_1 - \delta_2|$ may also cross near $y = 0$: on the tail $S(z^{2/3})$ at $z = 300$ ($|C_L| = 2{,}019$, $|C_R| = 2{,}057$), exactly $63.210\%$ of all pairs ($2{,}625{,}170$ pairs) cross inside the disk, whereas only $243$ have exact separation $k_2 - k_1 = 2$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_triangulacao_beltrami_klein_bertrand.png}
+  \caption{Projective conic geometry and coupled collision budget (\texttt{certifica\_paper16.py}): (a)~exterior tangent poles $Q_1 = (-119, 5)$ ($3 \mid m$) and $Q_2 = (-121, 0)$ ($3 \mid \delta$) at $n = 120$, forcing internal intersection $(121, 0.20)$ inside the mandatory strip $|y^*| \le 1$; (b)~Beltrami--Klein disk under $\Phi(x, y)$ with exterior poles $\Phi(Q)$ strictly beyond $\Phi(\infty) = (+1, 0)$; (c)~normalized coupled collision budget~\eqref{eq:coupled_decomp} on $I(z)$ for $z = 100, 300, 1000$.}
+  \label{fig:klein}
+\end{figure}
+
+%======================================================================
+\section{Bertrand--Klein Chord Measures and Selberg's Extremal Point}\label{sec:bertrand}
+%======================================================================
+
+In Bertrand's paradox~\cite{Bertrand1889}, the probability of a geometric event on random chords of the unit circle depends on the chosen group-invariant measure on chord space~\cite{Jaynes1973}. Under $\Phi$, the chord $C(q, r)$ joins $A = \Phi(q^2, -q) = (\cos\alpha_q, -\sin\alpha_q)$ and $B = \Phi(r^2, +r) = (\cos\alpha_r, +\sin\alpha_r)$ where $\alpha_t = 2\arctan(1/t)$.
+
+\begin{theorem}[Bertrand chord geometry and exact hyperbolic Crofton cancellation]\label{thm:bertrand}
+In \texttt{GeometriaConicaParabola.lean}:
+\begin{enumerate}
+  \item (\texttt{corda\_bertrand\_p\_e\_L}) For all $q, r \in \R$ with $qr > 1$, the chord length $L = \|B - A\|$ and Euclidean distance $p$ from $(0, 0)$ to $C(q, r)$ satisfy
+  \[
+    L^2 = \frac{4(q + r)^2}{(q^2 + 1)(r^2 + 1)}, \qquad
+    p^2 = \frac{(qr - 1)^2}{(q^2 + 1)(r^2 + 1)}, \qquad
+    \|\Phi(Q(q, r))\|^2 \cdot p^2 = 1.
+  \]
+  \item (\texttt{crofton\_hiperbolico\_cancelamento}) For all $q, r > 0$, the $\mathrm{PSL}_2(\R)$-invariant hyperbolic Crofton--Liouville density $d\theta_1\,d\theta_2 / \bigl(4\sin^2\frac{\theta_2 - \theta_1}{2}\bigr)$~\cite{Santalo2004} cancels $(q^2 + 1)(r^2 + 1)$ identically and factors in coordinates $(n, t) = (qr, r/q)$ as
+  \begin{equation}\label{eq:crofton_hyp}
+    d\mu_{\mathrm{hyp}}(q, r) \;=\; \frac{dq\,dr}{(q + r)^2} \;=\; \frac{dn}{2n} \cdot \frac{dt}{(t + 1)^2},
+  \end{equation}
+  recovering $d(d_{\mathrm{BK}}(n)) = dn/(2n)$ from Theorem~\ref{thm:klein}(3).
+\end{enumerate}
+\end{theorem}
+
+Integrating~\eqref{eq:crofton_hyp} over $a < qr < b$ ($q, r > 0$) gives $\int_0^\infty \frac{dt}{(t+1)^2} \int_a^b \frac{dn}{2n} = \frac{1}{2}\ln(b/a)$ (numerically $1.151291$ vs.\ $\frac{1}{2}\ln 10 = 1.151293$ on $[10, 100]$). Table~\ref{tab:bertrand} compares all five measures on $C(q, r)$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of the three classical Bertrand measures, the hyperbolic Crofton measure, and the arithmetic chord density in coordinates $(n, t) = (qr, r/q)$.}
+  \label{tab:bertrand}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcll}
+    \toprule
+    Measure on chord space & $P(\text{2 chords cross})$ & Exact / asymptotic density in $(n, t)$ & Key structural property \\
+    \midrule
+    Bertrand M1 ($d\theta_1 d\theta_2$) & $1/3$ & $\frac{4\,dq\,dr}{(q^2+1)(r^2+1)} \sim \frac{2\,dn}{n^2}\frac{dt}{t}$ & Preserves scale-invariance $dt/t$ \\
+    Bertrand M2 ($dp\,d\varphi$, Jaynes) & $1/2$ & $\frac{2(q+r)\,dq\,dr}{((q^2+1)(r^2+1))^{3/2}} \sim \frac{2\,dn}{n^{5/2}}\frac{1+t}{t^{3/2}}dt$ & Matches $\mathrm{Jac}(\Phi(Q)) = \frac{2(q+r)}{(qr-1)^3}$ \\
+    Bertrand M3 ($p\,dp\,d\varphi$) & $0.3750$ & $p\,dp\,d\varphi \sim \text{M2}$ ($p \to 1$) & Collapses onto M2 near $(+1, 0)$ \\
+    Hyperbolic Crofton ($\mathrm{PSL}_2(\R)$) & --- & $\frac{dq\,dr}{(q+r)^2} = \frac{dn}{2n}\frac{dt}{(t+1)^2}$ & Exact match with $d_{\mathrm{BK}}(n) = \frac{1}{2}\ln n$ \\
+    Arithmetic tail ($z = 300$) & $0.6321$ & $dq\,dr / (\ln q\ln r)$ & Flat in $n$, scale-flat in $\ln t$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Selberg's Parity Barrier as an Arithmetic Bertrand Paradox}
+
+Just as Bertrand's circle admits distinct chord measures yielding incompatible intersection rates until a Jaynes symmetry principle is imposed, the $(z^{2/3}, z]$ tail admits distinct distributions over $(\mathrm{PP}, \mathrm{PE}, \mathrm{EP}, \mathrm{EE})$ sharing the same (Hardy--Littlewood-predicted) total count $N = (1 + \ln 2)^2$ and satisfying full Elliott--Halberstam lower bounds $P_1, P_2 \ge 2\ln 2$. In Theorem~\ref{thm:selberg_ext} both enter as hypotheses.
+
+\begin{theorem}[Selberg extremal point and exact M\"obius / cross-collision equivalence]\label{thm:selberg_ext}
+In \texttt{InvarianteFreySemFatoracao.lean} (\texttt{identidade\_extremal\_selberg}--\texttt{ponto\_extremal\_zero\_twins}):
+\begin{enumerate}
+  \item For any 4-cell table $(\mathrm{PP}, \mathrm{PE}, \mathrm{EP}, \mathrm{EE})$ with $N = \mathrm{PP} + \mathrm{PE} + \mathrm{EP} + \mathrm{EE}$, $P_1 = \mathrm{PP} + \mathrm{PE}$, $P_2 = \mathrm{PP} + \mathrm{EP}$, and M\"obius correlation $M = \mathrm{PP} + \mathrm{EE} - \mathrm{PE} - \mathrm{EP}$,
+  \begin{equation}\label{eq:four_cell}
+    \mathrm{PP} + N = P_1 + P_2 + \mathrm{EE}, \qquad
+    2(\mathrm{PP} + \mathrm{EE}) = N + M, \qquad
+    4\,\mathrm{PP} = 2(P_1 + P_2) - N + M.
+  \end{equation}
+  \item At $L = \ln 2$, $(1 - L)^2 + 4L = (1 + L)^2$, with certified bounds $0.09415 < (1 - \ln 2)^2 < 0.09417$, $(1 - \ln 2)^2 - 4\ln 2 < -2.6784$, and $5(1 - \ln 2)^2 < (\ln 2)^2$.
+  \item \emph{Extremal Zero-Twins realization:} $(0, 2\ln 2, 2\ln 2, (1 - \ln 2)^2)$ achieves $P_1 = P_2 = 2\ln 2$, $N = (1 + \ln 2)^2$, $\mathrm{EE} = (1 - \ln 2)^2 > 0$, and $M < -2.6784$, whereas the real world $(1, \ln 2, \ln 2, (\ln 2)^2)$ has $M = +(1 - \ln 2)^2 > 0.09415$ and $\mathrm{EE} = (\ln 2)^2 > 5(1 - \ln 2)^2$.
+  \item \emph{Sufficiency criteria under EH:} whenever $P_1, P_2 \ge 2\ln 2$ and $N = (1 + \ln 2)^2$, either $\mathrm{EE} > (1 - \ln 2)^2$ (\texttt{criterio\_colisao\_cruzada\_EH}) or $M > (1 - \ln 2)^2 - 4\ln 2 \approx -2.6784$ (\texttt{criterio\_mobius\_EH}) forces $\mathrm{PP} > 0$.
+\end{enumerate}
+\end{theorem}
+
+Notice how three candidate discriminants compare as a ``Jaynes invariant'' breaking this Selberg ambiguity at scale $(z^{2/3}, z]$:
+\begin{itemize}
+  \item \emph{Neighbor geometric discriminant $m^2 - ab = \delta^2$:} effective only after complete sieving up to $\sqrt{X}$ (where all survivors are prime); on $S(z^{2/3})$ it takes the value $1$ identically on $\mathrm{PP}, \mathrm{PE}, \mathrm{EP}$, and $\mathrm{EE}$ alike, and cannot separate the two worlds.
+  \item \emph{Pellet discriminant over $\Z$:} in \texttt{GemeosDiscriminanteZ.lean}, a Leibniz derivation $D$ with $(D(p)|p) = -1$ computes $\mu(n)$ exactly via Pellet's formula (analogous to Sawin--Shusterman~\cite{SawinShusterman2022} over $\F_q[T]$), separating $M = +0.0942$ from $M = -2.6784$; however, \texttt{aditiva\_e\_nula} proves that no nonzero Leibniz derivation over $\Z$ is additive, preventing coupling across the $+2$ shift without factoring.
+  \item \emph{Frey curve discriminant $\Delta(E^{(n-1)}) = 64(n - 1)^2(n + 1)^2$:} its Atkin--Lehner root number $w(E^{(n-1)}) = -\bigl(\frac{-2}{n-1}\bigr)\mu(n-1)\mu(n+1)$~\cite{ArzenoP9,Helfgott2004} couples both sides across $+2$ and provides the genuine Jaynes parity invariant evaluated next.
+\end{itemize}
+
+%======================================================================
+\section{Factor-Free Frey Modular Averages and the Degree-\texorpdfstring{$2$}{2} Off-Diagonal Wall}\label{sec:frey}
+%======================================================================
+
+For each $n \in S(z^{2/3}) \subset (z, z^2]$ with $n - 1, n + 1$ non-squares (tested via \texttt{isqrt}, zero factoring), both $m = n - 1$ and $m + 2 = n + 1$ are odd and squarefree. The twin-prime Frey curve $E^{(m)}: y^2 = x(x - m)(x + 2)$ has exact closed conductor $N_n = 32(n^2 - 1)$, Dirichlet character $\chi(n) := -\bigl(\frac{-2}{n-1}\bigr) \in \{+1, -1\}$ depending only on $n \bmod 8$, and root number $w(E^{(m)}) = \chi(n)\,\mu(n - 1)\mu(n + 1)$~\cite{ArzenoP9,Helfgott2004}. These two formulas are not formalized here; we checked both with PARI/GP (\texttt{ellglobalred}, \texttt{ellrootno}) on all $554$ curves with $6 \mid n \le 4000$ and $n \pm 1$ squarefree ($554/554$ for each).
+
+Define the weight-$2$ newform theta series $\theta_n(t) := \sum_{k=1}^{\infty} a_k(E^{(n-1)})\, e^{-2\pi k t / \sqrt{N_n}}$, which by modularity obeys the Atkin--Lehner transformation $\theta_n(1/t) = w(E^{(n-1)})\,t^2\,\theta_n(t)$ for all $t > 0$ (in Lean this transformation is the explicit hypothesis \texttt{SatisfazAtkinLehner}), and the dimensionless, division-free quadratic invariant
+\begin{equation}\label{eq:def_U}
+  U(n) \;:=\; \frac{8\pi^2}{N_n}\,\bigl[\theta_n(1)\bigr]^2 \;\ge\; 0, \qquad
+  \mathcal{Q}(z) \;:=\; \frac{1}{|S(z^{2/3})|} \sum_{n \in S(z^{2/3})} \chi(n)\, U(n).
+\end{equation}
+We write $\mathcal{Q}_{\mathrm{Real}} := \mathcal{Q}(z)$ and $\mathcal{Q}_{\mathrm{Zero}}$ for the same average taken over $S(z^{2/3}) \setminus \mathrm{PP}$, i.e.\ over the same curves with the twin-prime cell removed. $\mathcal{Q}_{\mathrm{Zero}}$ is a comparison sample drawn from the real data; it is not the Selberg extremal distribution of Theorem~\ref{thm:selberg_ext}.
+
+\begin{theorem}[Central vanishing, sign lock, bilinear interchange, and degree-$2$ wall]\label{thm:frey_lean}
+In \texttt{InvarianteFreySemFatoracao.lean}:
+\begin{enumerate}
+  \item (\texttt{atkin\_lehner\_anula\_t1}, \texttt{atkin\_lehner\_razao}, \texttt{invarianteU\_zero\_de\_w\_neg}) If $\theta_n$ satisfies Atkin--Lehner with $w = -1$, then $\theta_n(1) = 0$ and $U(n) = 0$ identically; for any $t > 0$ with $\theta_n(t) \neq 0$, $w = \theta_n(1/t)/(t^2 \theta_n(t))$.
+  \item (\texttt{sinal\_travado\_U\_eq\_mobius}, \texttt{soma\_U\_decomposicao\_e\_testemunha}) For $w = \chi\,\mu_2$ with $\chi, \mu_2 \in \{\pm 1\}$ and $N_n > 0$, every nonzero term $\chi(n)U(n)$ has the exact sign of $\mu_2(n) = \mu(n - 1)\mu(n + 1)$, and
+  \[
+    \sum_{n \in I} \chi(n) U(n) \;=\; \sum_{\substack{n \in I \\ \mu_2(n) = +1}} U(n) \;-\; \sum_{\substack{n \in I \\ \mu_2(n) = -1}} U(n).
+  \]
+  \item (\texttt{tracoFreyMod\_periodico}) For every odd prime $p$, the Frobenius trace $a_p(E^{(m)})$ is a function solely of $m \bmod p$ (completely independent of factoring $m$ or $m + 2$).
+  \item (\texttt{inversao\_soma\_quadratica\_exata}) For any truncation $K$, $\mathcal{Q}(z; K)$ splits exactly into diagonal ($k_1 = k_2$) plus off-diagonal ($k_1 \neq k_2$) congruence sums of modulus $q = 8\,\mathrm{lcm}(k_1, k_2)$.
+  \item (\texttt{condutorFrey\_bounds}, \texttt{barreira\_modulo\_offdiagonal}, \texttt{autodualidade\_poisson\_grau2}) For $n \ge 2$, $24 n^2 \le N_n < 32 n^2$. Hence any off-diagonal pair with $k_1, k_2 \ge c\sqrt{N_n}$ ($c > 0$) satisfies $k_1 k_2 \ge 24 c^2 n^2$, and once $q \ge W^2$ on a window of length $W > 0$, the Poisson dual length satisfies $q / W \ge W$ (exact self-duality).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Factor-Free Numerical Evaluation Across Four Rough Scales}
+
+Because $a_p(E^{(m)}) = -\sum_{x \bmod p}\bigl(\frac{x(x+2)}{p}\bigr)\bigl(\frac{x-m}{p}\bigr)$ for $p \nmid m(m+2)$ is a cyclic correlation over $\F_p$, \texttt{certifica\_paper16.py} computes $a_p(E^{(m)})$ simultaneously for all residues $m \bmod p$ via \texttt{rfft} in $O(p \log p)$ time (verified $100\%$ identical against direct summation on all $28$ odd primes $p \le 109$) and never factors $n - 1$ or $n + 1$. The price is length: each curve uses all coefficients $a_k$ with $k \le M = \lceil 11.5 \cdot 1.25 \cdot \max_n \sqrt{N_n} / (2\pi) \rceil \approx 13\,W$, hence the residue of $m$ modulo every prime up to $\approx 13\,W$, which is more prime data than trial division of $n \pm 1$ up to $\sqrt{n+1} \le W$ requires. The evaluation avoids explicit factoring; it is not cheaper than factoring. Table~\ref{tab:frey_scales} certifies four complete rough boxes $W = z^2 < p_{\mathrm{next}}^3$ (guaranteeing $\Omega(n \pm 1) \in \{1, 2\}$ for every curve).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Factor-free evaluation of $w(E^{(n-1)})$ (at $t = 1.25$) and $\mathcal{Q}(z) = \E[\chi(n)U(n)]$ across four complete rough scales $W = z^2 < p_{\mathrm{next}}^3$ (\texttt{certifica\_paper16.py}). Across all $426/426$ curves ($100\%$), no factoring of $n \pm 1$ is performed ($M$ = number of coefficients $a_k$ used per curve), $U|_{w=-1} \le 1.24 \times 10^{-12}$, and $\mathcal{Q}_{\mathrm{Real}} > 0 > \mathcal{Q}_{\mathrm{Zero}}$ holds at every scale ($\mathcal{Q}_{\mathrm{Zero}}$: same curves without $\mathrm{PP}$).}
+  \label{tab:frey_scales}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{rrrrlrrrrrrr}
+    \toprule
+    $z$ & $W$ & $|S|$ & $M$ & $(\mathrm{PP},\mathrm{PE},\mathrm{EP},\mathrm{EE})$ & $w$ ok & $\max |w_{\mathrm{err}}|$ & $\max U|_{w=-1}$ & $\overline{U}|_{w=+1}$ & $\E[\mu\mu]_{\mathrm{R/Z}}$ & $\mathcal{Q}_{\mathrm{Real}}$ & $\mathcal{Q}_{\mathrm{Zero}}$ \\
+    \midrule
+    $25$ & $625$  & $39$  & $7{,}999$  & $(24, 9, 6, 0)$    & $39/39$   & $2.86\times 10^{-5}$ & $6.97\times 10^{-14}$ & $0.4324$ & $+0.231 / -1.000$ & $+0.0597$ & $-0.2106$ \\
+    $36$ & $1296$ & $86$  & $16{,}696$ & $(39, 20, 20, 7)$  & $86/86$   & $1.61\times 10^{-4}$ & $9.70\times 10^{-13}$ & $0.3174$ & $+0.070 / -0.702$ & $+0.0159$ & $-0.1101$ \\
+    $46$ & $2116$ & $112$ & $27{,}334$ & $(59, 22, 23, 8)$  & $112/112$ & $3.49\times 10^{-4}$ & $2.84\times 10^{-13}$ & $0.3168$ & $+0.196 / -0.698$ & $+0.0084$ & $-0.1419$ \\
+    $64$ & $4096$ & $189$ & $52{,}959$ & $(100, 39, 35, 15)$ & $189/189$ & $3.89\times 10^{-3}$ & $1.24\times 10^{-12}$ & $0.2706$ & $+0.217 / -0.663$ & $+0.0331$ & $-0.0925$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+In contrast to $\mathcal{Q}(z)$, the linear average $\E[\chi(n)\theta_n(1)/\sqrt{N_n}]$ washes out ($+0.00353$ Real vs.\ $+0.00324$ Zero-Twins at $z = 64$) because $\theta_n(1)$ oscillates in sign on $w = +1$; squaring into $U(n) \ge 0$ is essential to lock the parity sign.
+
+\subsection{Bilinear Interchange Spectrum: Locating the Exact Analytical Wall}
+
+Table~\ref{tab:spectrum} and Figure~\ref{fig:frey} display the exact diagonal and off-diagonal partial sums of $\mathcal{Q}(64; K)$ as a function of the frequency cutoff $K$ ($\overline{\sqrt{N_n}} = 11{,}924.3$, $W = 4096$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Interchanged bilinear spectrum $\mathcal{Q}(64; K) = \mathrm{Diag}(K) + \mathrm{Off}(K)$ on $S(15) \subset (64, 4096]$ ($|S| = 189$, $\overline{\sqrt{N_n}} = 11{,}924.3$). At the cutoffs heuristically matched to Bombieri--Vinogradov ($K \le W^{1/4} = 8$) and Elliott--Halberstam ($K \le W^{1/2} = 64$) the Real--Zero separation is below $1\%$ of its final value $0.1256$; the rest appears in the off-diagonal band $K \in [0.2\sqrt{N}, \sqrt{N}]$ ($q \sim W^2$).}
+  \label{tab:spectrum}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{rrrrrrrrl}
+    \toprule
+    $K$ & $K/\overline{\sqrt{N}}$ & $\mathrm{Diag}_{\mathrm{R}}$ & $\mathrm{Off}_{\mathrm{R}}$ & $\mathrm{Tot}_{\mathrm{R}}$ & $\mathrm{Diag}_{\mathrm{Z}}$ & $\mathrm{Off}_{\mathrm{Z}}$ & $\mathrm{Tot}_{\mathrm{Z}}$ & Congruence regime ($q \sim k_1 k_2$) \\
+    \midrule
+    $10$     & $0.001$ & $+0.0001$ & $-0.0000$ & $+0.0000$ & $+0.0000$ & $-0.0000$ & $-0.0000$ & Bombieri--Vinogradov ($q \lesssim W^{1/2}$) \\
+    $64$     & $0.005$ & $+0.0006$ & $+0.0005$ & $+0.0011$ & $+0.0001$ & $-0.0001$ & $+0.0001$ & Elliott--Halberstam ($q \le W$) \\
+    $200$    & $0.017$ & $+0.0013$ & $+0.0038$ & $+0.0050$ & $+0.0010$ & $+0.0004$ & $+0.0013$ & Zero-Twins still $> 0$ ($q \sim 10 W$) \\
+    $600$    & $0.050$ & $-0.0002$ & $+0.0201$ & $+0.0200$ & $+0.0022$ & $-0.0065$ & $-0.0044$ & Onset ($q \sim 90 W$) \\
+    $1{,}200$  & $0.101$ & $-0.0022$ & $+0.0256$ & $+0.0234$ & $+0.0014$ & $-0.0311$ & $-0.0297$ & Off-diagonal bifurcation ($q \sim 350 W$) \\
+    $2{,}500$  & $0.210$ & $-0.0033$ & $+0.0289$ & $+0.0256$ & $-0.0019$ & $-0.0483$ & $-0.0503$ & Awakening band ($q \sim 1.5 W^2$) \\
+    $5{,}000$  & $0.419$ & $-0.0036$ & $+0.0272$ & $+0.0236$ & $-0.0045$ & $-0.0855$ & $-0.0900$ & $97\%$ converged ($q \sim 6 W^2$) \\
+    $10{,}000$ & $0.839$ & $-0.0037$ & $+0.0382$ & $+0.0345$ & $-0.0050$ & $-0.0868$ & $-0.0918$ & Full plateau ($K \approx \sqrt{N}$) \\
+    $52{,}959$ & $4.441$ & $-0.0037$ & $+0.0368$ & $+0.0331$ & $-0.0050$ & $-0.0875$ & $-0.0925$ & Exact limit \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_invariante_frey_espectro_K.png}
+  \caption{Factor-free Frey modular invariant at $z = 64$ ($W = 4096 < 17^3$, $|S(15)| = 189$, \texttt{certifica\_paper16.py}): (a)~normalized $U(n) \ge 0$ separating $w = +1$ (mean $0.271$) from $w = -1$ ($\max U = 1.2 \times 10^{-12}$, ten orders of magnitude below); (b)~interchanged average $\mathcal{Q}(64; K)$ vs.\ $K/\overline{\sqrt{N_n}}$, showing $0\%$ separation below BV ($K = W^{1/4}$) and EH ($K = W^{1/2}$) and full awakening in $K \in [0.2, 1.0]\sqrt{N}$ ($q \sim W^2$); (c)~diagonal ($0\%$ signal) vs.\ off-diagonal ($100\%$ signal) decomposition.}
+  \label{fig:frey}
+\end{figure}
+
+This resolves the exact mechanism behind the analytical wall:
+\begin{enumerate}
+  \item The diagonal $k_1 = k_2$ carries about $1\%$ of the Real vs.\ Zero-Twins separation ($-0.0037$ vs.\ $-0.0050$, a difference of $0.0013$ out of $0.1256$).
+  \item With the heuristic identification $q \asymp k_1 k_2$, the cutoffs matched to Bombieri--Vinogradov ($q < W^{1/2}$, i.e.\ $K \lesssim W^{1/4}$) and to full Elliott--Halberstam ($q < W$, i.e.\ $K \lesssim W^{1/2}$) show a separation below $1\%$ (at $K = 64$, Zero-Twins is still $+0.0001 > 0$). This identification is a heuristic dictionary between frequency cutoffs and levels of distribution, not a theorem.
+  \item The location of the signal is set by the conductor: $K \asymp \sqrt{N_n}$ is the effective length of the series $\theta_n(1)$ (the approximate functional equation needs $\asymp \sqrt{N_n}$ terms), so the truncated sums cannot see $w$ much before $K \approx 0.2\sqrt{N_n}$.
+  \item Because the twin-prime discriminant $(n^2 - 1)^2$ has degree~$2$ in $n$, $N_n = 32(n^2 - 1) \asymp W^2$, so the functional-equation cutoff sits at $k_1, k_2 \sim \sqrt{N_n} \asymp W$ and the off-diagonal congruence modulus sits at $q = 8\,\mathrm{lcm}(k_1, k_2) \sim W^2$---a full exponent beyond Elliott--Halberstam and precisely at the Poisson self-duality barrier $q / W \ge W$ (Theorem~\ref{thm:frey_lean}(5)), matching the $1$-level Katz--Sarnak barrier $\Delta \le 1$~\cite{KatzSarnak1999,ArzenoP12} and Helfgott's degree-$2$ equivalence with Chowla's conjecture~\cite{Helfgott2004}. (In contrast, the thickened two-parameter family $E^{(p, q_0)}$ of~\cite{ArzenoP13} has $W^2$ sample points against $\sqrt{N} \asymp W^{3/2}$, explaining why Helfgott's average succeeds unconditionally in two parameters while stalling on the $q_0 = 1$ twin slice.)
+\end{enumerate}
+
+%======================================================================
+\section{Formal Verification Inventory and Conclusion}\label{sec:conclusion}
+%======================================================================
+
+Table~\ref{tab:lean} summarizes the complete Lean~4.32.0 + Mathlib~v4.32.0 verification inventory (all 43~theorems verified via \texttt{\#print axioms} to depend solely on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with exit code~$0$ and zero warnings).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lean~4.32.0 + Mathlib~v4.32.0 formal verification inventory (zero \texttt{sorry}, zero warnings, standard axioms only).}
+  \label{tab:lean}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrl}
+    \toprule
+    Module & Sections / Scope & Lines & Thms & Headline declarations \\
+    \midrule
+    \texttt{GeometriaConicaParabola.lean} &
+      \begin{tabular}[t]{@{}l@{}}
+        \S1--2 Parabola \& poles $P, Q$\\
+        \S3--5 Mod-$3$, Klein disk, immune left\\
+        \S6--8 Collisions, crossings, Bertrand
+      \end{tabular} & $667$ & $26$ &
+      \begin{tabular}[t]{@{}l@{}}
+        \texttt{polar\_poloAtras\_eq\_corda}, \texttt{polo\_lado\_*\_mod3}\\
+        \texttt{phiCirculo\_poloAtras\_alem\_infinito}, \texttt{metrica\_klein\_*}\\
+        \texttt{gemeos\_reducao\_colisao\_cruzada}, \texttt{colisao\_cruzada\_*}\\
+        \texttt{corda\_bertrand\_p\_e\_L}, \texttt{crofton\_hiperbolico\_cancelamento}
+      \end{tabular} \\
+    \midrule
+    \texttt{InvarianteFreySemFatoracao.lean} &
+      \begin{tabular}[t]{@{}l@{}}
+        \S1 Selberg extremal $(1-\ln 2)^2$\\
+        \S2--3 Atkin--Lehner $U(n)$ \& interchange\\
+        \S4--5 Degree-$2$ wall \& $a_p$ periodicity
+      \end{tabular} & $347$ & $17$ &
+      \begin{tabular}[t]{@{}l@{}}
+        \texttt{identidades\_tabela\_quatro\_celulas}, \texttt{separacao\_mundos\_ln2}\\
+        \texttt{criterio\_colisao\_cruzada\_EH}, \texttt{criterio\_mobius\_EH}\\
+        \texttt{sinal\_travado\_U\_eq\_mobius}, \texttt{inversao\_soma\_quadratica\_exata}\\
+        \texttt{barreira\_modulo\_offdiagonal}, \texttt{tracoFreyMod\_periodico}
+      \end{tabular} \\
+    \midrule
+    \textbf{Total} & \textbf{2 pure-Mathlib modules} & \textbf{1{,}014} & \textbf{43} & \textbf{Zero \texttt{sorry}, zero warnings, standard axioms only} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{Independent checks.}
+Before release the following were re-checked independently of \texttt{certifica\_paper16.py}: both Lean modules recompile with exit code~$0$, no warnings and standard axioms only; \texttt{certifica\_paper16.py} reproduces \texttt{resultados\_paper16.json} exactly; a separate script recomputes Table~\ref{tab:collisions} for $z = 100, 300, 1000$, the $170/170$ immune strip at $z = 1000$, and the $11{,}345$ cross-collision pairs for $6 \mid n \le 50{,}000$ (all interleaved, $\max|y^*| = 0.2$ at $n = 120$); PARI/GP confirms the conductor $32(n^2 - 1)$ and the root number $-\bigl(\frac{-2}{n-1}\bigr)\mu(n-1)\mu(n+1)$ on all $554$ curves with $6 \mid n \le 4000$, $n \pm 1$ squarefree; and a Monte Carlo run with $10^8$ chord pairs gives $0.37500 \pm 0.00005$ for Bertrand's M3 crossing probability.
+
+\paragraph{Conclusion.}
+Viewing the $(z^{2/3}, z]$ Twin-Prime tail through conic projective geometry and factor-free modular forms unifies three previously separate obstructions into one single geometric-analytic picture: (i)~in the Beltrami--Klein disk, single-side chord collisions cancel out (two-set inclusion--exclusion) and, on $I = S(z^{2/3})$, the problem is rewritten through cross-collisions $\Delta_\times = \mathrm{EE}$ ($q_2 r_2 - q_1 r_1 = 2$) between the disjoint $3 \mid m$ and $3 \mid \delta$ exterior pole sublattices, whose chords necessarily cross inside $|y^*| \le 1$; (ii)~under the Hardy--Littlewood-predicted total and the Elliott--Halberstam marginals, the extremal Zero-Twins point $(0, 2\ln 2, 2\ln 2, (1-\ln 2)^2)$ simultaneously pins the cross-collision floor $\Delta_\times > (1-\ln 2)^2 \approx 0.0942$ and the M\"obius floor $M > -2.6784$; and (iii)~the division-free Frey invariant $U(n) = \frac{8\pi^2}{N_n}\theta_n(1)^2 \ge 0$ numerically evaluates the parity average across $426/426$ rough curves without factoring $n \pm 1$, at the cost of all coefficients up to $\approx 13\,W$; its exact bilinear interchange shows that about $99\%$ of the Real--Zero separation lies in off-diagonal congruence sums of modulus $q \sim 32 W^2$, one full exponent past Elliott--Halberstam, at the effective length $\sqrt{N_n} \asymp W$ set by the degree-$2$ discriminant $n^2 - 1$.
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{ArzenoP9}
+L.~Arzeno, \emph{Twin-Prime Frey Curves, Exact $2$-Selmer Rigidity, and Counting Identities}, Preprint (Paper~9), 2026.
+
+\bibitem{ArzenoP12}
+L.~Arzeno, \emph{Uncertainty Relations, Twin-Prime Dirac Operators, and Sieve Barriers}, Preprint (Paper~12), 2026.
+
+\bibitem{ArzenoP13}
+L.~Arzeno, \emph{Unconditional $2$-Selmer Equidistribution for Thick Frey Curves via Exact $p$-adic Descent}, Preprint (Paper~13), 2026.
+
+\bibitem{ArzenoP15v2}
+L.~Arzeno, \emph{Unconditional Resolution of Lemma~A, Lean-4 Verification of Partial Lemma~B up to $\theta < 1/2$, and Exact Coagulation-Energy Formulation of the $x = 0$ Twin-Prime Frontier}, v2.0, Zenodo, \texttt{doi:10.5281/zenodo.24960068}, 2026.
+
+\bibitem{Bertrand1889}
+J.~Bertrand, \emph{Calcul des probabilit\'es}, Gauthier-Villars, Paris, 1889.
+
+\bibitem{Helfgott2004}
+H.~A.~Helfgott, \emph{On the behaviour of root numbers in families of elliptic curves}, arXiv:math/0408141, 2004.
+
+\bibitem{Jaynes1973}
+E.~T.~Jaynes, \emph{The well-posed problem}, Found.\ Phys.\ \textbf{3} (1973), 477--492.
+
+\bibitem{KatzSarnak1999}
+N.~M.~Katz and P.~Sarnak, \emph{Random Matrices, Frobenius Eigenvalues, and Monodromy}, AMS Colloquium Publications \textbf{45}, 1999.
+
+\bibitem{MatiyasevichStechkin1999}
+Yu.~Matiyasevich and B.~Stechkin, \emph{A visual sieving device}, preprint, Steklov Institute, 1999.
+
+\bibitem{Santalo2004}
+L.~A.~Santal\'o, \emph{Integral Geometry and Geometric Probability}, 2nd ed., Cambridge University Press, 2004.
+
+\bibitem{SawinShusterman2022}
+W.~Sawin and M.~Shusterman, \emph{On the Chowla and twin primes conjectures over $\F_q[T]$}, Ann.\ of Math.\ (2) \textbf{196} (2022), 457--506.
+
+\bibitem{Selberg1949}
+A.~Selberg, \emph{On elementary methods in primenumber-theory and their limitations}, Den 11te Skandinaviske Matematikerkongress, Trondheim, 1949, 13--22.
+
+\bibitem{SzemerediTrotter1983}
+E.~Szemer\'edi and W.~T.~Trotter, Jr., \emph{Extremal problems in discrete geometry}, Combinatorica \textbf{3} (1983), 381--392.
+
+\end{thebibliography}
+
+\end{document}

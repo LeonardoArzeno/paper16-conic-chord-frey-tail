@@ -1,0 +1,5 @@
+z=100: |I|=1650 sumH=3256 Hbar=1.973 P-=604 P+=600 D-=576 D+=584 Dx=643 PP=197 identidades=True,True
+z=300: |I|=14949 sumH=40235 Hbar=2.691 P-=4341 P+=4310 D-=9487 D+=9501 Dx=7395 PP=1097 identidades=True,True
+z=1000: |I|=166500 sumH=580792 Hbar=3.488 P-=39179 P+=39151 D-=162993 D+=163129 Dx=96304 PP=8134 identidades=True,True
+faixa (z, z^4/3), z=1000, y=100: |S|=170, gemeos=170
+pares cruzados 6|n<=50000: 11345, todos intercalados=True, max|y*|=0.200000 em (120, (7, 17), (11, 11))

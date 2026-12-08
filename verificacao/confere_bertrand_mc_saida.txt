@@ -1,0 +1,4 @@
+M1 extremos: P(cruzam) = 0.3334
+M2 distancia: P(cruzam) = 0.5002
+M3 ponto medio: P(cruzam) = 0.3746
+M3 com 1e+08 pares: 0.37500 +- 0.00005  (1/4+5/(4pi^2)=0.37665)

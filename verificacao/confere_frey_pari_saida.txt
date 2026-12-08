@@ -1,0 +1,5 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+n <= 4000, 6|n, n+-1 livres de quadrados: 554 curvas
+condutor = 32(n^2-1): 554/554
+w = -(-2/(n-1)) mu(n-1) mu(n+1): 554/554
+primeiras falhas: []
